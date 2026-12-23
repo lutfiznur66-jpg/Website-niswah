@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7c7d9">
+<title>Untuk Niswah</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;overflow:hidden;
+  display:grid;place-items:center;padding:22px;
+  font-family:Arial,Helvetica,sans-serif;color:#70465a;
+  background:linear-gradient(145deg,#fff0f5,#f8c9dc 55%,#eeb5cc);
+}
+.card{
+  width:min(100%,390px);padding:34px 25px;text-align:center;
+  border:1px solid rgba(255,255,255,.8);border-radius:24px;
+  background:rgba(255,255,255,.68);
+  box-shadow:0 16px 45px rgba(139,65,98,.16);
+  backdrop-filter:blur(9px);position:relative;z-index:2;
+  animation:arrive 1s ease both;
+}
+@keyframes arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.small{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#a66b85}
+h1{font-size:32px;margin:12px 0 8px;color:#98516f}
+p{font-size:16px;line-height:1.7;margin:12px 0}
+button{
+  border:0;border-radius:30px;padding:12px 23px;margin-top:14px;
+  color:white;background:#c87999;font-size:15px;cursor:pointer;
+  box-shadow:0 6px 15px rgba(173,91,126,.2)
+}
+button:active{transform:scale(.97)}
+#message{display:none;margin-top:22px;padding-top:17px;border-top:1px solid #edcada}
+.soft-heart{font-size:29px;color:#cf83a2;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.note{font-size:12px;color:#a77d90;margin-top:24px}
+.float{
+  position:fixed;top:-25px;left:var(--x);color:rgba(255,255,255,.8);
+  font-size:var(--s);pointer-events:none;z-index:1;
+  animation:fall var(--d) linear forwards
+}
+@keyframes fall{to{transform:translateY(110vh) rotate(25deg);opacity:0}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="small">A little note for you</div>
+  <div class="soft-heart">♡</div>
+  <h1>Hai, Niswah</h1>
+  <p>Ada sedikit pesan buat kamu.</p>
+  <button id="open" type="button">Lihat pesan</button>
+  <section id="message" aria-live="polite">
+    <p>Kamu adalah orang spesial dalam hidup ku.</p>
+    <p>Semoga hari-harimu selalu menyenangkan. :)</p>
+    <div class="soft-heart">♡</div>
+  </section>
+  <div class="note">Dibuat dengan sederhana ✨</div>
+</main>
+<script>
+const message=document.getElementById('message');
+document.getElementById('open').addEventListener('click',()=>{
+  message.style.display='block';
+  document.getElementById('open').textContent='Pesan terbuka ✓';
+  document.getElementById('open').disabled=true;
+  for(let i=0;i<12;i++)setTimeout(makeFloat,i*110);
+});
+function makeFloat(){
+  const el=document.createElement('span');
+  el.className='float';el.textContent=Math.random()>.5?'♡':'✦';
+  el.style.setProperty('--x',Math.random()*100+'vw');
+  el.style.setProperty('--s',(13+Math.random()*13)+'px');
+  el.style.setProperty('--d',(5+Math.random()*5)+'s');
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),10500);
+}
+setInterval(makeFloat,1500);
+</script>
+</body>
+</html>
